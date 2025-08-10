@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>KRAKEN - V - Order Now</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .product-container {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      max-width: 700px;
+      width: 100%;
+      padding: 20px;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.8em;
+      color: #222;
+    }
+    p {
+      font-size: 0.95em;
+      line-height: 1.5;
+      color: #555;
+    }
+    select, input, textarea {
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      margin-top: 10px;
+      width: 100%;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1.1em;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #1ebe5d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+    <h1>KRAKEN - V</h1>
+    <p>
+      The KRAKEN - V is designed for extreme competitions, delivering unmatched performance. 
+      Equipped with Dasska VRX 2408 HF drivers, 100W outdoor speakers, and extremely powerful amplifiers, 
+      this system ensures thunderous clarity and massive sound projection that dominates any event.
+      Built for professionals who demand the best in sound pressure and reliability.
+    </p>
+
+    <label for="name">Your Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="address">Your Address:</label>
+    <textarea id="address" placeholder="Enter your address" required></textarea>
+
+    <label for="hf-select">Choose HF Option:</label>
+    <select id="hf-select">
+      <option value="">-- Select HF --</option>
+      <option value="2">2 HF - ₹12,000</option>
+      <option value="4">4 HF - ₹27,000</option>
+      <option value="6">6 HF - ₹32,000</option>
+    </select>
+
+    <button onclick="sendWhatsApp()">Order on WhatsApp</button>
+  </div>
+
+  <script>
+    var prices = {
+      2: 12000,
+      4: 27000,
+      6: 32000
+    };
+
+    function sendWhatsApp() {
+      var name = document.getElementById('name').value.trim();
+      var address = document.getElementById('address').value.trim();
+      var hf = document.getElementById('hf-select').value;
+
+      if (!name || !address || !hf) {
+        alert("Please fill all fields before ordering.");
+        return;
+      }
+
+      var price = prices[hf];
+      var message = `Order Details:%0AName: ${name}%0AAddress: ${address}%0AProduct: KRAKEN - V%0AHF Setup: ${hf} HF%0APrice: ₹${price.toLocaleString()}`;
+
+      var phoneNumber = "919036966656"; // Your WhatsApp number in international format
+      var whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+
+</body>
+</html>
